@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Valentine</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Card */
+  .card {
+    background: rgba(255, 240, 245, 0.9);
+    border: 3px solid #ff69b4;
+    border-radius: 20px;
+    padding: 30px;
+    width: 340px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    color: #ff1493;
+    font-size: 22px;
+  }
+
+  button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #response {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ff1493;
+  }
+
+  /* Floating hearts, flowers, ducks */
+  .floating {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+  }
+
+  /* Background ducks and flowers */
+  body::before {
+    content: "🦆🌸🦆🌼🦆🌸🦆🌼";
+    font-size: 50px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+    white-space: pre;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌸 Will you be my Valentine? 🌸</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+    <p id="response"></p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const response = document.getElementById('response');
+
+    // Make No button impossible to click
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // When Yes is clicked
+    yesBtn.addEventListener('click', () => {
+      response.innerText = "💖 Yay! I love you more than all the ducks and flowers in the world! 💖";
+      createFloating("💖", 30);
+      createFloating("🌸", 20);
+      createFloating("🦆", 10);
+    });
+
+    // Function to create floating emojis
+    function createFloating(emoji, count) {
+      for (let i = 0; i < count; i++) {
+        const elem = document.createElement('div');
+        elem.classList.add('floating');
+        elem.innerText = emoji;
+        elem.style.left = Math.random() * window.innerWidth + 'px';
+        elem.style.top = Math.random() * window.innerHeight + 'px';
+        elem.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(elem);
+        setTimeout(() => elem.remove(), 3000 + Math.random() * 2000);
+      }
+    }
+  </script>
+</body>
+</html>
